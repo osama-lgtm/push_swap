@@ -27,3 +27,65 @@ double	compute_disorder(t_stack *stack_a)
 	total_pairs = (n * (n - 1)) / 2;
 	return ((double)inversions / total_pairs);
 }
+
+void	when_3elems(t_stack **a, t_stack **b, t_bench *bench, int position)
+{
+	if (position == 0)
+	{
+		pb(a, b, bench, 1);
+		sa(a, bench, 1);
+		pa(a, b, bench, 1);
+	}
+	else if (position == 1 && ft_lstlast(*a)->value > (*a)->value)
+		sa(a, bench, 1);
+	else if (position == 1)
+		ra(a, bench, 1);
+	else if (position == 2 && (*a)->value < (*a)->next->value)
+		rra(a, bench, 1);
+	else
+	{
+		sa(a, bench, 1);
+		rra(a, bench, 1);
+	}
+}
+
+void when_5elems(t_stack **a, t_stack **b, t_bench *bench)
+{
+	int pos;
+	int i;
+
+	pos = get_min_position(*a);
+	i = 0;
+	while(i < pos)
+	{
+		ra(a, bench, 1);
+		i++;
+	}
+	pb(a, b, bench, 1);
+	pos = get_min_position(*a);
+	i = 0;
+	while(i < pos)
+	{
+		ra(a, bench, 1);
+		i++;
+	}
+	pb(a, b, bench, 1);
+	if ((*b)->value < (*b)->next->value)
+		sb(b , bench, 1);
+	when_3elems(a, b, bench, get_min_position(*a));
+	pa(a, b, bench, 1);
+	pa(a, b, bench, 1);
+}
+
+int stack_size(t_stack *stack)
+{
+	int count;
+
+	count = 0;
+	while (stack)
+	{
+		count++;
+        stack = stack->next;
+    }
+    return (count);
+}

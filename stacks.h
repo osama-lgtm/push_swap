@@ -48,7 +48,7 @@ t_stack	*ft_lstnew(int value);
 void	ft_lstadd_back(t_stack **lst, t_stack *new);
 t_stack	*ft_lstlast(t_stack *lst);
 int		stack_size(t_stack *stack);
-void	free_stack(t_stack **stack2, t_stack **stack1);
+void	free_stack(t_stack **stack);
 
 // Parsing & Metrics
 int		fill_stack(t_stack **a, int argc, char **argv);
@@ -64,8 +64,12 @@ void	strat_select(char *flag, t_stack **a, t_stack **b, t_bench *bench);
 void	simple_alg(t_stack **a, t_stack **b, t_bench *bench);
 void	medium_alg(t_stack **a, t_stack **b, t_bench *bench);
 void	complex_alg(t_stack **a, t_stack **b, t_bench *bench);
+void	simple_test(t_stack **a, t_stack **b, t_bench *bench);
 void	print_benchmark(t_bench *b);
 void	assign_ranks(t_stack *stack);
 void        print_ops(t_bench *bench);
 void        print_benchmark(t_bench *b);
+int get_min_position(t_stack *stack);
+void	when_3elems(t_stack **a, t_stack **b, t_bench *bench, int position);
+void	when_5elems(t_stack **a, t_stack **b, t_bench *bench);
 #endif

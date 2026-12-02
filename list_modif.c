@@ -17,7 +17,7 @@ void ft_lstadd_back(t_stack **lst, t_stack *new)
         ft_lstlast(*lst)->next = new;
 }
 
-void	free_stack(t_stack **a, t_stack **b)
+void	free_stack(t_stack **a)
 {
 	t_stack	*temp;
 
@@ -28,15 +28,6 @@ void	free_stack(t_stack **a, t_stack **b)
 			temp = (*a)->next;
 			free(*a);
 			*a = temp;
-		}
-	}
-	if (b && *b)
-	{
-		while (*b)
-		{
-			temp = (*b)->next;
-			free(*b);
-			*b = temp;
 		}
 	}
 }
