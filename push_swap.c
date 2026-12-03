@@ -57,7 +57,7 @@ int	main(int argc, char **argv)
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 	t_bench	bench;
-	int			start;
+	int		start;
 
 	if (argc < 2)
 		return (0);

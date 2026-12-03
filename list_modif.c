@@ -1,20 +1,20 @@
 #include "stacks.h"
 
-t_stack *ft_lstlast(t_stack *lst)
+t_stack	*ft_lstlast(t_stack *lst)
 {
-    while (lst && lst->next)
-        lst = lst->next;
-    return (lst);
+	while (lst && lst->next)
+		lst = lst->next;
+	return (lst);
 }
 
-void ft_lstadd_back(t_stack **lst, t_stack *new)
+void	ft_lstadd_back(t_stack **lst, t_stack *new)
 {
-    if (!lst || !new)
-        return;
-    if (!*lst)
-        *lst = new;
-    else
-        ft_lstlast(*lst)->next = new;
+	if (!lst || !new)
+		return ;
+	if (!*lst)
+		*lst = new;
+	else
+		ft_lstlast(*lst)->next = new;
 }
 
 void	free_stack(t_stack **a)
@@ -32,9 +32,9 @@ void	free_stack(t_stack **a)
 	}
 }
 
-t_stack *ft_lstnew(int value)
+t_stack	*ft_lstnew(int value)
 {
-	t_stack *new;
+	t_stack	*new;
 
 	new = malloc(sizeof(t_stack));
 	if (!new)

@@ -5,8 +5,8 @@ int	get_chunk_count(int size)
 	int	chunks;
 	int	i;
 
-	i = 0 ;
-	while ( i * i < size)
+	i = 0;
+	while (i * i < size)
 		i++;
 	chunks = i;
 	return (chunks);

@@ -18,12 +18,12 @@ static void	run_adaptive(t_stack **a, t_stack **b, t_bench *bench)
 	else if (bench->disorder < 0.5)
 	{
 		set_strat_info(bench, "Adaptive ", "O(n√n)");
-		medium_alg(a, b,bench);
+		medium_alg(a, b, bench);
 	}
 	else
 	{
 		set_strat_info(bench, "Adaptive ", "O(n log n)");
-		complex_alg(a, b,bench);
+		complex_alg(a, b, bench);
 	}
 }
 

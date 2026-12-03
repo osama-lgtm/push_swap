@@ -49,14 +49,14 @@ void	when_3elems(t_stack **a, t_stack **b, t_bench *bench, int position)
 	}
 }
 
-void when_5elems(t_stack **a, t_stack **b, t_bench *bench)
+void	when_5elems(t_stack **a, t_stack **b, t_bench *bench)
 {
-	int pos;
-	int i;
+	int	pos;
+	int	i;
 
 	pos = get_min_position(*a);
 	i = 0;
-	while(i < pos)
+	while (i < pos)
 	{
 		ra(a, bench, 1);
 		i++;
@@ -64,28 +64,28 @@ void when_5elems(t_stack **a, t_stack **b, t_bench *bench)
 	pb(a, b, bench, 1);
 	pos = get_min_position(*a);
 	i = 0;
-	while(i < pos)
+	while (i < pos)
 	{
 		ra(a, bench, 1);
 		i++;
 	}
 	pb(a, b, bench, 1);
 	if ((*b)->value < (*b)->next->value)
-		sb(b , bench, 1);
+		sb(b, bench, 1);
 	when_3elems(a, b, bench, get_min_position(*a));
 	pa(a, b, bench, 1);
 	pa(a, b, bench, 1);
 }
 
-int stack_size(t_stack *stack)
+int	stack_size(t_stack *stack)
 {
-	int count;
+	int	count;
 
 	count = 0;
 	while (stack)
 	{
 		count++;
-        stack = stack->next;
-    }
-    return (count);
+		stack = stack->next;
+	}
+	return (count);
 }
