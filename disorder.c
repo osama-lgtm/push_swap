@@ -28,19 +28,22 @@ double	compute_disorder(t_stack *stack_a)
 	return ((double)inversions / total_pairs);
 }
 
-void	when_3elems(t_stack **a, t_stack **b, t_bench *bench, int position)
+void	when_3elems(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (position == 0)
+	int	min;
+
+	min = get_min_position(*a);
+	if (min == 0)
 	{
 		pb(a, b, bench, 1);
 		sa(a, bench, 1);
 		pa(a, b, bench, 1);
 	}
-	else if (position == 1 && ft_lstlast(*a)->value > (*a)->value)
+	else if (min == 1 && ft_lstlast(*a)->value > (*a)->value)
 		sa(a, bench, 1);
-	else if (position == 1)
+	else if (min == 1)
 		ra(a, bench, 1);
-	else if (position == 2 && (*a)->value < (*a)->next->value)
+	else if (min == 2 && (*a)->value < (*a)->next->value)
 		rra(a, bench, 1);
 	else
 	{
@@ -70,9 +73,7 @@ void	when_5elems(t_stack **a, t_stack **b, t_bench *bench)
 		i++;
 	}
 	pb(a, b, bench, 1);
-	if ((*b)->value < (*b)->next->value)
-		sb(b, bench, 1);
-	when_3elems(a, b, bench, get_min_position(*a));
+	when_3elems(a, b, bench);
 	pa(a, b, bench, 1);
 	pa(a, b, bench, 1);
 }

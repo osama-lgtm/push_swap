@@ -57,5 +57,13 @@ void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 
 void	complex_alg(t_stack **a, t_stack **b, t_bench *bench)
 {
+	if (stack_size(*a) == 5 || stack_size(*a) == 3)
+	{
+		if (stack_size(*a) == 3)
+			when_3elems(a, b, bench);
+		else
+			when_5elems(a, b, bench);
+		return ;
+	}
 	radix_sort(a, b, bench);
 }

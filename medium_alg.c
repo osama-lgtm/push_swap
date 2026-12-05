@@ -38,7 +38,7 @@ int	get_max(t_stack *stack)
 
 int	get_rank(t_stack *stack, int value)
 {
-	int			rank;
+	int		rank;
 	t_stack	*current;
 
 	current = stack;
@@ -107,13 +107,14 @@ void	push_chunks(t_stack **a, t_stack **b, t_bench *bench)
 		i++;
 	}
 }
+
 static void	move_max_to_top(t_stack **b, int position, int size, t_bench *bench)
 {
 	int	i;
 
-	if (position <= size/2)
+	if (position <= size / 2)
 	{
-		while(position)
+		while (position)
 		{
 			rb(b, bench, 1);
 			position--;
@@ -157,13 +158,22 @@ void	push_back(t_stack **a, t_stack **b, t_bench *bench)
 	{
 		size = stack_size(*b);
 		max = get_max(*b);
-		position = get_max_position(*b , max);
+		position = get_max_position(*b, max);
 		move_max_to_top(b, position, size, bench);
 		pa(a, b, bench, 1);
 	}
 }
-void medium_alg(t_stack **a, t_stack **b, t_bench *bench)
+
+void	medium_alg(t_stack **a, t_stack **b, t_bench *bench)
 {
+	if (stack_size(*a) == 5 || stack_size(*a) == 3)
+	{
+		if (stack_size(*a) == 3)
+			when_3elems(a, b, bench);
+		else if (stack_size(*a) == 5)
+			when_5elems(a, b, bench);
+		return ;
+	}
 	push_chunks(a, b, bench);
 	push_back(a, b, bench);
 }
