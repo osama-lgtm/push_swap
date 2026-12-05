@@ -30,6 +30,12 @@ typedef struct s_stack
 	struct s_stack	*next;
 }	t_stack;
 
+typedef struct s_chunk
+{
+	int	start;
+	int	end;
+}	t_chunk;
+
 // Stack operations
 void	sa(t_stack **a, t_bench *bench, int print);
 void	sb(t_stack **b, t_bench *bench, int print);
@@ -72,4 +78,17 @@ void	print_benchmark(t_bench *b);
 int	get_min_position(t_stack *stack);
 void	when_3elems(t_stack **a, t_stack **b, t_bench *bench);
 void	when_5elems(t_stack **a, t_stack **b, t_bench *bench);
+int	get_max(t_stack *stack);
+void	assign_ranks(t_stack *stack);
+void	push_one_chunk(t_stack **a, t_stack **b, t_chunk chunk,
+		t_bench *bench);
+void	set_chunk(t_chunk *chunk, int size, int chunk_size, int i);
+void	push_chunks(t_stack **a, t_stack **b, t_bench *bench);
+void	move_max_to_top(t_stack **b, int position, int size, t_bench *bench);
+int	get_max_position(t_stack *b, int max);
+int	get_rank(t_stack *stack, int value);
+int	get_chunk_count(int size);
+int	get_chunk_size(int size);
+void	push_back(t_stack **a, t_stack **b, t_bench *bench);
+void	medium_alg(t_stack **a, t_stack **b, t_bench *bench);
 #endif
